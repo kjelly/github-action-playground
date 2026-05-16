@@ -1,0 +1,14 @@
+name: build image
+run-name: build image
+on:
+  workflow_dispatch:
+  workflow_call:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: docker build
+        run: echo "docker build succeeded"
+
+      - name: helm push
+        run: echo "helm push succeeded"

@@ -1,0 +1,46 @@
+name: common deploy
+run-name: "deploy, chart: ${{ inputs.chart }} ,env: ${{ inputs.env }}, dry_run: ${{ inputs.dry_run }}"
+
+on:
+  workflow_call:
+    inputs:
+      env:
+        required: true
+        type: string
+      dry_run:
+        type: boolean
+        default: false
+      chart:
+        type: string
+        description: the chart to deploy
+        required: true
+      values_template:
+        type: string
+        description: the path to values template
+        required: true
+      required_variable:
+        type: string
+        description: Variables required for the template (deprecated - not used)
+        required: false
+        default: ""
+
+jobs:
+  get-runner:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.env }}
+    outputs:
+      runner: ${{ steps.runner.outputs.runner }}
+    steps:
+      - name: set github runner
+        id: runner
+        run: |
+          echo "runner=ubuntu-latest" >> $GITHUB_OUTPUT
+          echo "set github runner succeeded"
+
+  deploy:
+    name: "deploy, chart: ${{ inputs.chart }} ,env: ${{ inputs.env }}, dry_run: ${{ inputs.dry_run }}"
+    needs: [get-runner]
+    runs-on: ubuntu-latest
+    steps:
+      - name: "deploy, chart: ${{ inputs.chart }} ,env: ${{ inputs.env }}, dry_run: ${{ inputs.dry_run }}"
+        run: echo "deploy succeeded"

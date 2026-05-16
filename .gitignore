@@ -1,0 +1,9 @@
+# act (nektos/act) - local runner for GitHub Actions
+.secrets
+.env
+.vars
+.input
+.actrc.local
+event.json
+artifacts/
+bin/act

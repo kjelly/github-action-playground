@@ -1,0 +1,35 @@
+name: deploy app
+run-name: 'Deploy to ${{ inputs.env }}, dry run: ${{ inputs.dry_run }}, build: ${{ inputs.build }}'
+on:
+  workflow_dispatch:
+    inputs:
+      env:
+        description: target env
+        type: string
+        default: dev
+      dry_run:
+        description: Whether to do a dry run
+        required: false
+        default: false
+        type: boolean
+      build:
+        description: Whether to build images before deploy
+        required: false
+        default: true
+        type: boolean
+jobs:
+  call-build-images:
+    uses: ./.github/workflows/common-build-images.yaml
+    secrets: inherit
+    if: ${{ inputs.build && ! startsWith(github.ref, 'refs/tags/') }}
+  app:
+    needs:
+      - call-build-images
+    if: always() && contains(fromJSON('["success", "skipped"]'), needs.call-build-images.result)
+    uses: ./.github/workflows/common-deploy.yaml
+    secrets: inherit
+    with:
+      chart: ./deployment/helm/app/
+      values_template: ./deployment/helm/app/values.tpl
+      env: ${{ inputs.env }}
+      dry_run: ${{ inputs.dry_run }}

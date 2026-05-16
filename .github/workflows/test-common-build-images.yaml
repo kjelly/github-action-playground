@@ -1,0 +1,8 @@
+name: common build images
+run-name: build image
+on:
+  workflow_dispatch:
+jobs:
+  call-build-images:
+    uses: ./.github/workflows/common-build-images.yaml
+    secrets: inherit
