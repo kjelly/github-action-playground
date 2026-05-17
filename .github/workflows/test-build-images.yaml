@@ -8,7 +8,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: docker build
-        run: echo "docker build succeeded"
+        run: |
+          echo "docker build succeeded (event=${{ github.event_name }}, ref=${{ github.ref }}, sha=${{ github.sha }})"
 
       - name: helm push
-        run: echo "helm push succeeded"
+        run: |
+          echo "helm push succeeded (event=${{ github.event_name }}, ref=${{ github.ref }}, sha=${{ github.sha }})"

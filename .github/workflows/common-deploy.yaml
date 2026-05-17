@@ -35,7 +35,7 @@ jobs:
         id: runner
         run: |
           echo "runner=ubuntu-latest" >> $GITHUB_OUTPUT
-          echo "set github runner succeeded"
+          echo "set github runner succeeded (env=${{ inputs.env }})"
 
   deploy:
     name: "deploy, chart: ${{ inputs.chart }} ,env: ${{ inputs.env }}, dry_run: ${{ inputs.dry_run }}"
@@ -43,4 +43,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: "deploy, chart: ${{ inputs.chart }} ,env: ${{ inputs.env }}, dry_run: ${{ inputs.dry_run }}"
-        run: echo "deploy succeeded"
+        run: |
+          echo "deploy succeeded (chart=${{ inputs.chart }}, values_template=${{ inputs.values_template }}, env=${{ inputs.env }}, dry_run=${{ inputs.dry_run }}, required_variable=${{ inputs.required_variable }})"
